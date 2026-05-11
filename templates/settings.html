@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Settings — Zenith{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1 class="page-title">Settings</h1>
+    <p class="page-sub">Make Zenith yours.</p>
+  </div>
+</section>
+
+<div class="grid-2">
+  <div class="panel glass">
+    <div class="panel-head"><h3><i class="bi bi-palette"></i> Theme</h3></div>
+    <div class="setting-row">
+      <div><div class="s-title">Appearance</div><div class="s-sub">Switch between dark and light.</div></div>
+      <button class="btn btn-glow" id="themeToggle2"><i class="bi bi-moon-stars-fill"></i> Toggle</button>
+    </div>
+    <div class="setting-row">
+      <div><div class="s-title">Accent color</div><div class="s-sub">Pick a vibe.</div></div>
+      <div class="swatches">
+        <button class="swatch" data-accent="indigo" style="--c:#6366f1"></button>
+        <button class="swatch" data-accent="pink" style="--c:#ec4899"></button>
+        <button class="swatch" data-accent="emerald" style="--c:#10b981"></button>
+        <button class="swatch" data-accent="amber" style="--c:#f59e0b"></button>
+        <button class="swatch" data-accent="sky" style="--c:#0ea5e9"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel glass">
+    <div class="panel-head"><h3><i class="bi bi-bell"></i> Notifications & Sound</h3></div>
+    <div class="setting-row">
+      <div><div class="s-title">Browser notifications</div><div class="s-sub">Reminders for tasks due today.</div></div>
+      <button class="btn btn-ghost" id="enableNotif">Enable</button>
+    </div>
+    <div class="setting-row">
+      <div><div class="s-title">Notification sound</div><div class="s-sub">Play a chime on completion.</div></div>
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="soundToggle" checked></div>
+    </div>
+    <div class="setting-row">
+      <div><div class="s-title">Keyboard shortcuts</div><div class="s-sub">N = new · / = search · T = theme · P = pomodoro</div></div>
+      <span class="badge-soft">Built-in</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

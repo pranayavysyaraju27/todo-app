@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Zenith{% endblock %}
+{% block content %}
+<section class="hero glass">
+  <div>
+    <div class="hero-eyebrow">{{ now().strftime("%A, %B %d") }}</div>
+    <h1 class="hero-title">Good <span id="dayPart">day</span> <span class="grad-text">— let's make it count.</span></h1>
+    <p class="hero-quote" id="quote">“The secret of getting ahead is getting started.” — Mark Twain</p>
+    <div class="hero-actions">
+      <button class="btn btn-glow" data-bs-toggle="modal" data-bs-target="#taskModal"><i class="bi bi-plus-lg"></i> Add Task</button>
+      <a class="btn btn-ghost" href="{{ url_for('tasks_page', filter='today') }}"><i class="bi bi-sun"></i> Today's plan</a>
+    </div>
+  </div>
+  <div class="hero-progress">
+    <div class="ring" style="--p:{{ progress }}">
+      <div class="ring-inner">
+        <div class="ring-num">{{ progress }}%</div>
+        <div class="ring-lbl">Done today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stat-grid">
+  <div class="stat glass-soft"><div class="stat-ico ico-blue"><i class="bi bi-list-check"></i></div><div><div class="stat-num">{{ total }}</div><div class="stat-lbl">Total tasks</div></div></div>
+  <div class="stat glass-soft"><div class="stat-ico ico-green"><i class="bi bi-check2-all"></i></div><div><div class="stat-num">{{ completed }}</div><div class="stat-lbl">Completed</div></div></div>
+  <div class="stat glass-soft"><div class="stat-ico ico-amber"><i class="bi bi-hourglass-split"></i></div><div><div class="stat-num">{{ pending }}</div><div class="stat-lbl">Pending</div></div></div>
+  <div class="stat glass-soft"><div class="stat-ico ico-pink"><i class="bi bi-fire"></i></div><div><div class="stat-num">{{ streak }}</div><div class="stat-lbl">Day streak</div></div></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel glass">
+    <div class="panel-head">
+      <h3><i class="bi bi-sun-fill"></i> Today</h3>
+      <a class="muted-link" href="{{ url_for('tasks_page', filter='today') }}">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <ul class="task-list" id="todayList">
+      {% for t in today_tasks %}
+        {% include "_task_item.html" %}
+      {% else %}
+        <li class="empty"><div class="empty-art">🌤️</div><div>Nothing for today. Enjoy a calm moment.</div></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="panel glass">
+    <div class="panel-head">
+      <h3><i class="bi bi-calendar-event"></i> Upcoming</h3>
+      <a class="muted-link" href="{{ url_for('tasks_page', filter='upcoming') }}">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <ul class="task-list">
+      {% for t in upcoming %}
+        {% include "_task_item.html" %}
+      {% else %}
+        <li class="empty"><div class="empty-art">📭</div><div>No upcoming tasks scheduled.</div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const h = new Date().getHours();
+  document.getElementById('dayPart').textContent = h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
+  const QUOTES = [
+    "“The secret of getting ahead is getting started.” — Mark Twain",
+    "“Action is the foundational key to all success.” — Pablo Picasso",
+    "“Small steps every day.”",
+    "“You don't have to be great to start, but you have to start to be great.”",
+    "“Discipline equals freedom.” — Jocko Willink"
+  ];
+  document.getElementById('quote').textContent = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Tasks — Zenith{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1 class="page-title">
+      {% if current_filter=='today' %}Today's Tasks
+      {% elif current_filter=='upcoming' %}Upcoming
+      {% elif current_filter=='completed' %}Completed
+      {% elif current_filter=='important' %}Important
+      {% elif current_filter=='pending' %}Pending
+      {% else %}All Tasks{% endif %}
+    </h1>
+    <p class="page-sub">{{ tasks|length }} task{{ '' if tasks|length==1 else 's' }}</p>
+  </div>
+  <form class="filter-bar" method="get">
+    <input type="hidden" name="filter" value="{{ current_filter }}">
+    <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search…">
+    <button class="btn btn-ghost"><i class="bi bi-search"></i></button>
+  </form>
+</section>
+
+<div class="chip-row">
+  {% for f, label, ic in [('all','All','bi-list'),('today','Today','bi-sun'),('upcoming','Upcoming','bi-calendar-event'),('important','Important','bi-star'),('pending','Pending','bi-hourglass'),('completed','Completed','bi-check2-circle')] %}
+    <a class="chip {% if current_filter==f or (f=='all' and current_filter not in ['today','upcoming','important','pending','completed']) %}chip-active{% endif %}" href="{{ url_for('tasks_page', filter=f) }}"><i class="bi {{ ic }}"></i> {{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="panel glass">
+  <ul class="task-list" id="taskList">
+    {% for t in tasks %}
+      {% include "_task_item.html" %}
+    {% else %}
+      <li class="empty">
+        <div class="empty-art">✨</div>
+        <div class="empty-title">No tasks here yet</div>
+        <div class="empty-sub">Add your first task and start building momentum.</div>
+        <button class="btn btn-glow mt-3" data-bs-toggle="modal" data-bs-target="#taskModal"><i class="bi bi-plus-lg"></i> Add Task</button>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

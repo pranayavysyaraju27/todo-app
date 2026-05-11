@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Calendar — Zenith{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1 class="page-title">Calendar</h1>
+    <p class="page-sub">All your scheduled tasks at a glance.</p>
+  </div>
+</section>
+<div class="panel glass">
+  <div id="calendar"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cal = new FullCalendar.Calendar(document.getElementById('calendar'), {
+      initialView: 'dayGridMonth',
+      height: 720,
+      headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,listWeek' },
+      events: {{ events|tojson }},
+      eventDisplay: 'block',
+    });
+    cal.render();
+  });
+</script>
+{% endblock %}
